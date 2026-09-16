@@ -2,14 +2,20 @@ import { readFileSync } from "fs";
 import { resolve } from "path";
 import { cwd } from "process";
 import { Sequelize } from "sequelize";
-import { ExitCode } from "../types";
+import { ExitCode, SslOptions } from "../types";
 import { Logger, LogLevel } from "./logBuilder";
 
 interface DbConnectOptions {
   connectionString: string;
   log: Logger;
-  ssl?: boolean;
+  ssl?: SslOptions;
 }
+
+const dialectSsl = (ssl: SslOptions | undefined) => {
+  if (!ssl) return false;
+  if (ssl === true) return { require: true, rejectUnauthorized: false };
+  return { require: true, ...ssl };
+};
 
 const dbs: Record<string, Sequelize> = {};
 
@@ -44,12 +50,7 @@ export const dbConnect = async ({
     dbs[connectionString] = new Sequelize(connectionString, {
       logging: false,
       dialectOptions: {
-        ssl: ssl
-          ? {
-              require: true,
-              rejectUnauthorized: false,
-            }
-          : false,
+        ssl: dialectSsl(ssl),
       },
     });
   } catch {
@@ -67,12 +68,7 @@ export const dbConnect = async ({
           port: json.DB_PORT,
           logging: false,
           dialectOptions: {
-            ssl: ssl
-              ? {
-                  require: true,
-                  rejectUnauthorized: false,
-                }
-              : false,
+            ssl: dialectSsl(ssl),
           },
         }
       );

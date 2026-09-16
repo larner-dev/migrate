@@ -38,7 +38,11 @@ program
     "A comma separated list of log levels to display. Valid values are info, warning, error, " +
       "success, all or none. Defaults to all."
   )
-  .option("-s, --ssl", "Use ssl when connecting.")
+  .option("-s, --ssl", "Use ssl when connecting, without verifying the server's certificate.")
+  .option(
+    "--ssl-ca <path>",
+    "Use ssl and verify the server's certificate against the CA in the PEM file at <path>."
+  )
   .action(
     (dir: string, connectionString: string[], options: Raw<UpCommandOptions>) =>
       upCommand(dir, connectionString, setOptionDefaults(options))
@@ -47,7 +51,11 @@ program
 program
   .command("truncateAll <credentials>")
   .description("TRUNCATE all tables except for the migrations table")
-  .option("-s, --ssl", "Use ssl when connecting.")
+  .option("-s, --ssl", "Use ssl when connecting, without verifying the server's certificate.")
+  .option(
+    "--ssl-ca <path>",
+    "Use ssl and verify the server's certificate against the CA in the PEM file at <path>."
+  )
   .option(
     "-l, --logLevels",
     "A comma separated list of log levels to display. Valid values are info, warning, error, " +
@@ -70,7 +78,11 @@ program
       "one regex capture group that captures the id of the migration from the file path."
   )
   .option("--force", "Skip confirmation prompt (for CI/scripted usage)")
-  .option("-s, --ssl", "Use ssl when connecting.")
+  .option("-s, --ssl", "Use ssl when connecting, without verifying the server's certificate.")
+  .option(
+    "--ssl-ca <path>",
+    "Use ssl and verify the server's certificate against the CA in the PEM file at <path>."
+  )
   .option(
     "-l, --logLevels",
     "A comma separated list of log levels to display. Valid values are info, warning, error, " +
